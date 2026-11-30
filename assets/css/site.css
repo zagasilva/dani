@@ -377,6 +377,7 @@ p { margin: 0 0 1em; }
 .preco-tipo { font: 500 12.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--barro); }
 .preco-casal .preco-tipo { color: var(--barro-claro); }
 .preco-valor { font: 400 clamp(64px, 8vw, 96px)/1 var(--serifa); margin: 18px 0 6px; }
+.preco-valor span { font-size: .4em; margin-left: .1em; }
 .preco-casal .preco-valor { color: var(--lua); }
 .preco-dur { font-weight: 600; margin-bottom: 18px; }
 .preco > p:not([class]) { color: var(--tinta-2); flex: 1; }
