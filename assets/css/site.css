@@ -274,7 +274,7 @@ h2 { font-size: clamp(32px, 3.6vw, 50px); text-wrap: balance; }
 @media (max-width: 860px) {
   .sobre-in { grid-template-columns: 1fr; }
   .sobre-cabeca { position: static; }
-  .sobre-foto { width: min(78%, 300px); margin: 28px auto 8px; }
+  .sobre-foto { width: min(78%, 300px); margin: 28px 0 8px; }
 }
 
 /* podcast */
