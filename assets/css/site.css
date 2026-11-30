@@ -307,24 +307,18 @@ p { margin: 0 0 1em; }
 @media (max-width: 620px) { .grelha-areas { grid-template-columns: 1fr; } .area { padding: 26px 22px 22px; } }
 
 /* sobre */
-.sobre-in { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(36px, 7vw, 110px); align-items: center; }
-.sobre-foto { position: relative; padding: 7%; align-self: center; }
-.sobre-foto::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(138, 83, 65, .35); }
-.sobre-foto img { border-radius: 50%; object-fit: cover; object-position: 46% 20%; width: 100%; height: auto; aspect-ratio: 1 / 1; }
-.sobre-logo {
-  position: absolute; right: -6%; top: -6%; width: 34%; aspect-ratio: 1;
-  background: var(--barro); -webkit-mask: url(../img/logo.png) center / contain no-repeat; mask: url(../img/logo.png) center / contain no-repeat;
-  animation: gira 60s linear infinite;
-}
-@keyframes gira { to { transform: rotate(360deg); } }
-.sobre h2 { font-size: clamp(38px, 4.6vw, 62px); margin-bottom: 26px; }
-.sobre-texto > p:not(.rotulo) { color: var(--tinta-2); }
+.sobre-in { display: grid; grid-template-columns: .8fr 1.2fr; gap: 24px clamp(32px, 6vw, 96px); align-items: start; }
+.sobre-cabeca { position: sticky; top: 110px; margin-bottom: 0; }
+.sobre h2 { font-size: clamp(40px, 5.4vw, 76px); }
+.sobre h2 em { color: var(--barro); }
+.sobre-texto > p:not(.rotulo) { color: var(--tinta-2); font-size: clamp(17px, .5vw + 14px, 19.5px); }
+.sobre-texto > p:first-child { color: var(--tinta); font: 400 clamp(22px, 1.4vw + 13px, 28px)/1.35 var(--serifa); }
 .sobre-pilares { list-style: none; padding: 0; margin: 34px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .sobre-pilares li { border-top: 1.5px solid var(--barro); padding-top: 14px; font-size: 14.5px; color: var(--tinta-2); line-height: 1.45; }
 .sobre-pilares b { display: block; font: 400 22px/1.2 var(--serifa); color: var(--tinta); margin-bottom: 4px; }
 @media (max-width: 860px) {
   .sobre-in { grid-template-columns: 1fr; }
-  .sobre-foto { width: min(78%, 360px); margin: 0 auto; }
+  .sobre-cabeca { position: static; }
   .sobre-pilares { grid-template-columns: 1fr; }
 }
 
