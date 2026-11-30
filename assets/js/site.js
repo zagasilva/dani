@@ -3,60 +3,8 @@
   'use strict';
 
   var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var NS = 'http://www.w3.org/2000/svg';
 
-  /* ---------- Luas: desenha uma fase (0 = nova, .5 = cheia, 1 = nova) ---------- */
-  function caminhoLua(p) {
-    p = ((p % 1) + 1) % 1;
-    var rx = (40 * Math.abs(Math.cos(2 * Math.PI * p))).toFixed(2);
-    if (p <= 0.5) {
-      return 'M50 10A40 40 0 0 1 50 90A' + rx + ' 40 0 0 ' + (p < 0.25 ? 0 : 1) + ' 50 10Z';
-    }
-    return 'M50 10A40 40 0 0 0 50 90A' + rx + ' 40 0 0 ' + (p < 0.75 ? 0 : 1) + ' 50 10Z';
-  }
-
-  function criaLua(el) {
-    var svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('viewBox', '0 0 100 100');
-    svg.setAttribute('aria-hidden', 'true');
-    var fundo = document.createElementNS(NS, 'circle');
-    fundo.setAttribute('cx', 50); fundo.setAttribute('cy', 50); fundo.setAttribute('r', 40);
-    fundo.setAttribute('class', 'lua-escura');
-    var aro = document.createElementNS(NS, 'circle');
-    aro.setAttribute('cx', 50); aro.setAttribute('cy', 50); aro.setAttribute('r', 40);
-    aro.setAttribute('fill', 'none'); aro.setAttribute('stroke', 'currentColor');
-    aro.setAttribute('stroke-width', '2.5'); aro.setAttribute('opacity', '.45');
-    var acesa = document.createElementNS(NS, 'path');
-    acesa.setAttribute('class', 'lua-acesa');
-    svg.appendChild(fundo); svg.appendChild(acesa); svg.appendChild(aro);
-    el.appendChild(svg);
-    return acesa;
-  }
-
-  var luaScroll = null;
-  document.querySelectorAll('[data-lua]').forEach(function (el) {
-    var caminho = criaLua(el);
-    var alvo = el.getAttribute('data-lua');
-    if (alvo === 'scroll') { luaScroll = caminho; caminho.setAttribute('d', caminhoLua(0.03)); return; }
-    alvo = parseFloat(alvo);
-    if (el.hasAttribute('data-anima') && !reduz) {
-      // A lua do hero "cresce" na entrada da página.
-      var inicio = null, dur = 2200, de = 0.02;
-      caminho.setAttribute('d', caminhoLua(de));
-      var passo = function (t) {
-        if (!inicio) inicio = t;
-        var k = Math.min(1, (t - inicio) / dur);
-        var e = 1 - Math.pow(1 - k, 3);
-        caminho.setAttribute('d', caminhoLua(de + (alvo - de) * e));
-        if (k < 1) requestAnimationFrame(passo);
-      };
-      setTimeout(function () { requestAnimationFrame(passo); }, 350);
-    } else {
-      caminho.setAttribute('d', caminhoLua(alvo));
-    }
-  });
-
-  /* ---------- Cabeçalho, lua de progresso e barra fixa ---------- */
+  /* ---------- Cabeçalho e barra fixa ---------- */
   var topo = document.getElementById('topo');
   var barra = document.getElementById('barra-marcar');
   var hero = document.getElementById('inicio');
@@ -66,9 +14,7 @@
   function aoRolar() {
     agendado = false;
     var y = window.scrollY;
-    var max = document.documentElement.scrollHeight - window.innerHeight;
     topo.classList.toggle('solido', y > 40);
-    if (luaScroll) luaScroll.setAttribute('d', caminhoLua(0.03 + 0.47 * Math.min(1, y / Math.max(1, max))));
     if (barra) {
       var passouHero = y > hero.offsetHeight * 0.7;
       var r = marcar.getBoundingClientRect();
