@@ -309,6 +309,8 @@ p { margin: 0 0 1em; }
 @media (max-width: 980px) { .grelha-areas { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 620px) { .grelha-areas { grid-template-columns: 1fr; } .area { padding: 26px 22px 22px; } }
 
+.area details > p { font-size: 15px; color: var(--tinta-2); margin: 0 0 8px; }
+
 /* sobre */
 .sobre-in { display: grid; grid-template-columns: .8fr 1.2fr; gap: 24px clamp(32px, 6vw, 96px); align-items: start; }
 .sobre-cabeca { position: sticky; top: 110px; margin-bottom: 0; }
@@ -399,6 +401,13 @@ p { margin: 0 0 1em; }
   .preco .btn { align-self: stretch; white-space: normal; }
 }
 
+.condicoes-caixa { margin-top: 26px; border-top: 1px solid var(--papel-3); border-bottom: 1px solid var(--papel-3); }
+.condicoes-caixa > summary { list-style: none; cursor: pointer; padding: 18px 0; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+.condicoes-caixa > summary::-webkit-details-marker { display: none; }
+.condicoes-caixa > summary::after { content: '+'; font-size: 24px; line-height: 1; color: var(--barro); transition: transform .3s var(--ease); }
+.condicoes-caixa[open] > summary::after { transform: rotate(45deg); }
+.condicoes-caixa .condicoes { margin: 4px 0 26px; }
+
 /* perguntas */
 .perguntas-in { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
 .perguntas .sec-cabeca { position: sticky; top: 110px; }
@@ -417,6 +426,10 @@ p { margin: 0 0 1em; }
 }
 .faq details[open] summary::after { transform: rotate(180deg); }
 .faq details p { color: var(--tinta-2); padding-right: 44px; margin-bottom: 24px; }
+.faq .faq-mais { border-bottom: 0; }
+.faq .faq-mais > summary { font: 600 15px/1.2 var(--texto); color: var(--barro); padding: 22px 0; }
+.faq .faq-mais > summary::after { content: '+'; background: none; -webkit-mask: none; mask: none; width: auto; height: auto; margin-top: -12px; font: 400 24px/1 var(--texto); color: var(--barro); }
+.faq .faq-mais[open] > summary { display: none; }
 @media (max-width: 860px) {
   .perguntas-in { grid-template-columns: 1fr; }
   .perguntas .sec-cabeca { position: static; }
