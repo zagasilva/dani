@@ -297,10 +297,14 @@ h2 { font-size: clamp(32px, 3.6vw, 50px); text-wrap: balance; }
 .podcast-ondas i:nth-child(3n) { animation-delay: -.8s; }
 .podcast-links { display: flex; flex-wrap: wrap; gap: 12px 12px; align-items: center; margin-top: 28px; }
 .podcast-links .link-seta { margin-left: 8px; }
+.podcast-icone { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--creme); transition: transform .25s var(--ease), box-shadow .25s; }
+.podcast-icone img { width: 28px; height: 28px; object-fit: contain; }
+@media (hover: hover) { .podcast-icone:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .5); } }
+.podcast-icone:active { transform: scale(.96); }
+.podcast-icone:focus-visible { outline: 2px solid var(--creme); outline-offset: 3px; }
 @media (max-width: 760px) {
   .podcast-in { grid-template-columns: 1fr; }
   .podcast-capa { width: 150px; }
-  .podcast-links .btn { flex: 1 1 auto; }
 }
 
 /* passos */
