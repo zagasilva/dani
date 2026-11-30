@@ -40,24 +40,6 @@
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) abre(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') abre(false); });
 
-  /* ---------- Revelação ao rolar ---------- */
-  var revela = document.querySelectorAll('.revela');
-  if ('IntersectionObserver' in window && !reduz) {
-    // escalonar irmãos
-    revela.forEach(function (el) {
-      var irmaos = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.classList.contains('revela'); });
-      el.style.setProperty('--i', Math.min(irmaos.indexOf(el), 5));
-    });
-    var io = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('visivel'); io.unobserve(en.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    revela.forEach(function (el) { io.observe(el); });
-  } else {
-    revela.forEach(function (el) { el.classList.add('visivel'); });
-  }
-
   /* ---------- Mensagem de marcação ---------- */
   var TEL = '351913572171';
   var EMAIL = 'psi.danielapdsilva@gmail.com';
